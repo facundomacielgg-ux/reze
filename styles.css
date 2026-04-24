@@ -1,0 +1,232 @@
+@font-face {
+    font-family: 'Monument';
+    src: url('fonts/MonumentExtended-Regular.otf') format('opentype');
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Monument', sans-serif;
+    background: #000;
+    color: white;
+    overflow: hidden;
+}
+
+
+.slider {
+    position: relative;
+    width: 100vw;
+    height: 100vh;
+}
+
+
+.slide {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    opacity: 0;
+    transition: opacity 0.8s ease;
+
+    overflow: hidden;
+}
+
+.slide.active {
+    opacity: 1;
+}
+
+
+.title {
+    position: absolute;
+    z-index: 2;
+    font-size: 3rem;
+    text-align: center;
+}
+
+
+.floating {
+    position: absolute;
+    border-radius: 10px;
+    border: 1px solid rgba(0, 0, 0, 0.5);
+}
+
+
+.slide1 {
+    background: linear-gradient(
+        to bottom,
+        #cbdfdf,
+        #a8c5e7,
+        #89d39c
+    );
+    
+}
+
+
+.slide2 {
+    background: linear-gradient(
+        to bottom,
+        #f0f0f0,
+        #c0b090,
+        #605060
+    );
+}
+
+
+.slide3 {
+    background: linear-gradient(
+        to bottom,
+        #203050,
+        #001040,
+        #5090d0
+    );
+}
+
+
+.slide4 {
+    background: linear-gradient(
+        to bottom,
+        #05080C,
+        #000000
+    );
+}
+
+.slide4 {
+    background: 
+        linear-gradient(to bottom, rgba(0,0,0,0.7), #000),
+        url("final.png") center/cover no-repeat;
+}
+
+
+.prev, .next {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 2rem;
+    background: rgba(0,0,0,0.5);
+    border: none;
+    color: white;
+    padding: 10px 15px;
+    cursor: pointer;
+    z-index: 3;
+}
+
+.prev { left: 20px; }
+.next { right: 20px; }
+
+
+.music-btn {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    z-index: 3;
+
+    background: rgba(0,0,0,0.5);
+    border: none;
+    color: white;
+    padding: 10px;
+    cursor: pointer;
+}
+
+/* FLOR */
+.flower {
+    position: absolute;
+    bottom: 20px;
+    right: 20px;
+    width: 80px;
+    cursor: pointer;
+    z-index: 3;
+
+    filter: brightness(0) invert(1);
+
+    transition: transform 0.3s ease, opacity 0.3s ease;
+}
+
+.flower:hover {
+    transform: scale(1.1) rotate(5deg);
+    opacity: 0.8;
+}
+
+
+/* POPUP FONDO */
+.popup {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+
+    background: rgba(0,0,0,0.7);
+
+    justify-content: center;
+    align-items: center;
+
+    z-index: 10;
+
+    opacity: 0;
+    transition: opacity 0.4s ease;
+}
+
+.popup.show {
+    opacity: 1;
+}
+
+
+/* CONTENIDO */
+.popup-content {
+    position: relative;
+    background: rgba(0,0,0,0.9);
+    padding: 30px;
+    border-radius: 10px;
+    text-align: center;
+    max-width: 400px;
+
+    font-family: 'Playfair Display', serif;
+    line-height: 1.6;
+
+    opacity: 0;
+    filter: blur(10px);
+}
+
+
+/* ANIMACIÓN */
+@keyframes fadeBlurIn {
+    from {
+        opacity: 0;
+        filter: blur(10px);
+        transform: scale(0.95);
+    }
+    to {
+        opacity: 1;
+        filter: blur(0);
+        transform: scale(1);
+    }
+}
+
+.popup.show .popup-content {
+    animation: fadeBlurIn 0.6s ease forwards;
+}
+
+
+/* BOTÓN CERRAR */
+.close {
+    position: absolute;
+    top: 10px;
+    right: 15px;
+    font-size: 25px;
+    cursor: pointer;
+}
+
+.poem {
+    font-style: italic;
+    font-size: 1.2rem;
+    letter-spacing: 1px;
+}

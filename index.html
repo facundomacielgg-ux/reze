@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Reze Slider</title>
+    <link rel="stylesheet" href="styles.css">
+
+    
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    
+    <audio id="music" loop>
+        <source src="music.mp3" type="audio/mpeg">
+    </audio>
+    <button class="music-btn" onclick="playMusic()">🎵</button>
+
+    
+    <div class="slider">
+
+        <div class="slide slide1 active">
+    <h1 class="title">Denji...</h1>
+
+    <img src="img1.gif" class="floating" style="top:10%; left:10%; width: 270px; height: auto; transform: rotate(-5deg);">
+    <img src="img2.gif" class="floating" style="top:20%; right:15%; width: 270px; height: auto; transform: rotate(3deg);">
+    <img src="img3.gif" class="floating" style="bottom:15%; left:20%; width: 270px; height: auto; transform: rotate(-2deg);">
+    <img src="img4.gif" class="floating" style="bottom:10%; right:10%; width: 270px; height: auto; transform: rotate(5deg);">
+    
+    </div>
+
+        <div class="slide slide2">
+            <img src="img5.gif" class="floating" style="top:15%; left:20%; width: 270px; height: auto; transform: rotate(2deg);">
+            <img src="img6.gif" class="floating" style="top:10%; right:23%; width: 270px; height: auto; transform: rotate(-3deg);">
+            <img src="img7.gif" class="floating" style="bottom:13%; left:24%; width: 270px; height: auto; transform: rotate(6deg);">
+            <img src="img8.gif" class="floating" style="bottom:12%; right:16%; width: 270px; height: auto; transform: rotate(-7deg);">
+            <p>si soy honesta</p>
+        </div>
+
+        <div class="slide slide3">
+            <img src="img9.gif" class="floating" style="top:10%; left:10%; width: 270px; height: auto; transform: rotate(-4deg);">
+            <img src="img10.gif" class="floating" style="top:20%; right:15%; width: 270px; height: auto; transform: rotate(4deg);">
+            <img src="img11.gif" class="floating" style="bottom:15%; left:20%; width: 270px; height: auto; transform: rotate(5deg);">
+            <img src="img12.gif" class="floating" style="bottom:10%; right:10%; width: 270px; height: auto; transform: rotate(4deg);">
+            <p>yo tampoco pude ir a la escuela</p>
+        </div>
+
+        <div class="slide slide4">
+            <h2>como tú...</h2>
+
+    <!-- FLOR -->
+    <img src="flor.png" class="flower" onclick="openPoem()">
+
+    <!-- POPUP -->
+    <div id="poemPopup" class="popup">
+        <div class="popup-content">
+            <span class="close" onclick="closePoem()">×</span>
+            <p class="poem">
+                Quizás en otra vida<br>
+                seré capaz de enseñarte<br>
+                todo lo que no sabes,<br>
+                Denji...
+            </p>
+        </div>
+    </div>
+
+</div>
+
+        
+        <button class="prev" onclick="changeSlide(-1)">❮</button>
+        <button class="next" onclick="changeSlide(1)">❯</button>
+
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
